@@ -1,39 +1,40 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>季度复盘 PPT 模板 · lsustc AI 工具实测</title>
-<meta name="description" content="免费下载四页可编辑的季度复盘 PPT、配套 Excel 和改数说明，用自己的数据更新销售额、线索数和转化漏斗。">
-<meta property="og:title" content="季度复盘 PPT 模板 · lsustc AI 工具实测">
-<meta property="og:description" content="四页可编辑 PPT，附 Excel 和改数说明。下载后从改一个销售额开始。">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23135a49'/%3E%3Cpath d='M8 23v-7h4v7zm6 0V12h4v11zm6 0V9h4v14z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio · 季度复盘工作台</title>
+  <meta name="description" content="在浏览器里编辑季度数据、预览四页汇报，导出带原生图表和内嵌 Excel 的 PowerPoint。">
+  <meta property="og:title" content="Folio · 季度复盘工作台"><meta property="og:description" content="填入自己的数据，换一套配色，带走一份可继续编辑的 PowerPoint。"><meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#18191a"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23e7b583'/%3E%3Cpath d='M10 30V10h22v5H16v4h12v5H16v6z' fill='%23232626'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./vendor/pptxgen.bundle.js" defer></script><script src="./deck.js" defer></script><script src="./studio.js" defer></script><script src="./site.js" defer></script>
 </head>
 <body>
-<header><span>lsustc <b>/</b> AI 工具实测</span><small>模板下载</small></header>
+<header class="top"><div class="brand"><i class="mark" aria-hidden="true">F</i>Folio<span>/</span><small>PPT 工作台</small></div><div class="actions"><button id="png" title="保存当前页高清 PNG（1920 × 1080）">存 PNG</button><button id="export" class="export"><span aria-hidden="true">↓</span> 导出可编辑 PPTX</button></div></header>
 <main>
-  <section class="intro">
-    <p class="eyebrow">POWERPOINT &nbsp; / &nbsp; 季度汇报</p>
-    <h1>季度复盘<br>可编辑 PPT 模板</h1>
-    <p class="summary">把自己的销售额、线索数和转化数据填进去，就能用四页讲清一季的业务。</p>
-    <a class="download" href="./D4-kit.zip" download="lsustc-quarterly-ppt-template.zip">免费下载模板包</a>
-    <p class="meta">ZIP · 256 KB · 含 PPTX、Excel 和改数说明</p>
-  </section>
-  <section class="preview" aria-label="模板预览">
-    <div class="caption"><strong>母版预览</strong><span id="counter">02 / 04</span></div>
-    <a id="full" href="./slides/2.png" aria-label="打开当前幻灯片原图"><img id="slide" src="./slides/2.png" width="1280" height="720" alt="季度销售额柱状图原图"></a>
-    <nav aria-label="选择预览页"><a href="./slides/1.png">封面</a><a href="./slides/2.png" aria-current="true">销售额</a><a href="./slides/3.png">线索数</a><a href="./slides/4.png">转化漏斗</a></nav>
-  </section>
-  <section class="guide"><h2>试改一个数</h2>
-    <ol><li>解压后，用桌面 PowerPoint 打开 <code>quarterly-template.pptx</code>，另存一份。</li>
-    <li>右键第 2 页柱图，选「编辑数据」，把 Q3 从 64 改为 76，再保存、关闭、重开。</li>
-    <li>如果柱顶仍是 64，在「图表设计 → 选择数据」重选原区域 <code>Data!$A$1:$B$5</code>，按列绘制，再保存重开。</li></ol>
-  </section>
-  <section id="offers" hidden><h2>更多领取方式与工具</h2><ul class="offer-list"></ul></section>
+  <div class="heading"><div><h1>季度复盘工作台</h1><p>改一组数据，带走四页可编辑的 PowerPoint。</p></div><div id="presets" aria-label="切换场景示例"><small>场景示例</small></div></div>
+  <div id="status" role="status"></div>
+  <div class="workspace">
+    <section class="preview panel" aria-label="幻灯片预览">
+      <div class="bar"><h2><i class="live"></i> 实时画布</h2><div class="quick"><label for="quick-value" id="quick-label">试改 Q3</label><input id="quick-range" type="range"><input id="quick-value" type="number" inputmode="decimal"></div><span id="page-counter" class="mono"></span></div>
+      <div class="stage"><canvas id="slide" role="img"></canvas></div>
+      <nav id="slides" aria-label="选择幻灯片"></nav>
+      <div class="themes"><h2>幻灯片配色</h2><div id="themes"></div></div>
+    </section>
+    <section class="editor panel" aria-label="编辑报告">
+      <div class="bar"><h2>编辑报告</h2></div>
+      <div class="fields">
+        <label for="title">报告标题</label><input id="title" maxlength="32" required>
+        <div class="field-head"><h3>季度数据</h3><small>Q1 — Q4</small></div>
+        <div id="quarterly" class="data-grid"></div>
+        <div class="field-head"><h3>Q4 转化漏斗</h3><small>人数</small></div>
+        <div id="funnel" class="funnel"></div>
+        <p id="validation" role="alert"></p>
+      </div>
+    </section>
+    <section class="lab panel"><div><h2>缓存对照实验</h2><p>同一份示例，Excel 的 Q3 已从 64 改到 76。切换看看柱顶读到几。</p><div id="modes"><button data-fixed="false" aria-pressed="true">仅改 Excel</button><button data-fixed="true" aria-pressed="false">同步图表</button></div></div><div class="experiment" aria-live="polite"><div><small>Excel 表值</small><b>76</b></div><span aria-hidden="true">→</span><div><small>图表柱顶</small><b id="cache-value">64</b><i id="cache-bar"></i></div></div></section>
+  </div>
+  <section id="offers" class="panel" hidden><h2>更多领取方式与工具</h2><ul class="offer-list"></ul></section>
 </main>
-<footer><p>在 X 关注 <a href="https://x.com/deepfundai" target="_blank" rel="noopener noreferrer">@deepfundai</a>，看后续实测模板与避坑经验。</p></footer>
-<script src="./site.js" defer></script>
-</body>
-</html>
+<footer><a href="./D4-kit.zip" download="lsustc-quarterly-ppt-template.zip">↓ 原始模板包 <small>ZIP · 256 KB</small></a><a href="https://x.com/deepfundai" target="_blank" rel="noopener noreferrer">@deepfundai ↗</a></footer>
+</body></html>

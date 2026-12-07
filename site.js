@@ -1,18 +1,3 @@
-const choices = document.querySelectorAll("nav a");
-choices.forEach((choice, index) => {
-  choice.addEventListener("click", event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const slide = document.querySelector("#slide");
-    slide.src = choice.href;
-    slide.alt = choice.textContent + "原图";
-    document.querySelector("#full").href = choice.href;
-    document.querySelector("#counter").textContent = "0" + (index + 1) + " / 04";
-    choices.forEach(item => item.removeAttribute("aria-current"));
-    choice.setAttribute("aria-current", "true");
-  });
-});
-
 const offerActions = {affiliate: "看工具", drive: "去领取", upgrade: "看详情"};
 
 function offerCard(kind, offer) {
