@@ -1,0 +1,11 @@
+{
+  "affiliate": [
+    {"label": "AI 办公工具", "note": "", "url": "", "disclosure": "通过此链接订阅，作者可能获得佣金。"}
+  ],
+  "drive": [
+    {"label": "从网盘领取模板", "note": "", "url": "", "disclosure": "符合平台条件的领取可能给作者带来推广奖励。"}
+  ],
+  "upgrade": [
+    {"label": "付费升级包", "note": "", "url": "", "disclosure": ""}
+  ]
+}
